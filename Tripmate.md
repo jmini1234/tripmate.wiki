@@ -127,6 +127,10 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 
   * listDesign : 채팅방 list 디자인(list.html, list.js 수정 및 list.css 추가)
 
+  * mypagedesign : 마이페이지 디자인(map.html, map.js 수정 및 map.css 추가)
+
+  * UIdesign : header 수정, 채팅방 list 레이아웃 수정)
+
 + 김민정 (mjung1798) : 데이터베이스 관리, 백엔드 개발
 
   * ming : login 분리하기, 브랜치 정리, apply .gitignore
