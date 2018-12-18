@@ -1,0 +1,328 @@
+Welcome to the tripmate wiki!
+# tripmate
+
+주요 도시를 여행하는 여행객들과 실시간으로 정보를 공유하는 채팅 앱
+
+
+
+## tripmate 사용 방법 (웹 버전과 웹앱 버전 캡쳐)
+
+> 1. 로그인
+
+![images](https://user-images.githubusercontent.com/37237145/50137223-e1277c00-02dd-11e9-8bbe-07a73202cab1.png)
+
+로그인 버튼을 누르면 구글과 연동해서 로그인을 할 수 있다. 
+
+
+> 2. 채팅방 입장
+
+![images](https://user-images.githubusercontent.com/37237145/50137339-3a8fab00-02de-11e9-9896-33e291d18f31.png)
+
+GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다. 
+
+
+
+> 3. 원하는 도시의 채팅방 선택
+
+![images](https://user-images.githubusercontent.com/37237145/50137397-5b580080-02de-11e9-8d79-084b0ec10fd7.png)
+
+정보를 얻고자하는 채팅방을 선택한다. 
+
+
+
+> 4.  채팅방 입장
+
+![images](https://user-images.githubusercontent.com/37237145/50137869-e4bc0280-02df-11e9-86ac-c56c5010562b.png)
+
+각 채팅방마다 그 나라의 정보를 가진 채팅들이 들어있다. 
+
+
+
+> > 4.1 채팅한 위치 반환 
+> >
+> >
+> > 정보의 신뢰성을 위해 채팅을 쓴 사람의 위치와 날짜가 오른쪽 하단에 출력된다. 
+> >
+> >
+> >
+> > 4.2 북마크 
+> >
+> >![image](https://user-images.githubusercontent.com/37237145/50138024-73308400-02e0-11e9-86eb-adbf3abe6a69.png)
+>
+> 현재 위치와 같이 놓여있는 버튼은 북마크 , 저장 기능이다. 북마크를 누르면 마이페이지에 해당 채팅 정보가 들어가 있다. 
+
+
+
+> 5. 마이페이지 
+
+![image](https://user-images.githubusercontent.com/37237145/50138104-b3900200-02e0-11e9-911c-db145a71905a.png)
+
+상단 오른쪽의 계정정보가 있는 곳을 누르면 마이페이지로 이동한다. 
+
+전반적인 마이페이지 화면은 다음과 같다. 
+
+![image](https://user-images.githubusercontent.com/37237145/50138201-24371e80-02e1-11e9-9666-de56794b29aa.png)
+
+
+> > 5.1 현재 위치 반환
+> >
+> > 
+> >
+> > 사용자가 있는 곳에대한 정보를 구글 Map을 통해 알려준다.
+> >
+> >
+
+> > 5.2 북마크 정보 반환
+> >
+> > ![1545115193398](C:\Users\심정민\AppData\Roaming\Typora\typora-user-images\1545115193398.png)
+> >
+> > 북마크 세션에는 사용자가 북마크 버튼을 눌렀던 채팅의 내용과 그 채팅방의 정보가 쓰여있다. 
+
+
+
+
+
+## 개발자 정보
+
+------------
+
++ 고승의 (uiuiui629) : 사용자 인터페이스(UI) 디자인, 프론트엔드 개발
+
+  * uiuiui629
+
+  * loginChatDesign : 로그인창, 채팅창 디자인(main.css 수정 및 list.css 추가)
+
+  * listDesign : 채팅방 list 디자인(list.html, list.js 수정 및 list.css 추가)
+
++ 김민정 (mjung1798) : 데이터베이스 관리, 백엔드 개발
+
+  * ming : login 분리하기, 브랜치 정리, apply .gitignore
+
+  * ming123 : 채팅방 list 개발(list.html, list.js 추가), icon 수정
+
++ 심정민 (jmini1234) : 백엔드 개발, 지도api
+
+  * shim
+
+  * roomlist : 채팅방 생성 및 분리
+
++ 임혜린 (imhyerin) : 지도api
+
+  * im
+
+
+
+ ## 1. Google Map API
+
+------------
+
+ #### > 1.1  Google Map 출력
+
+ ```javascript 
+
+var map, infowindow, pos,geocoder;
+
+function initMap() {
+
+  map = new google.maps.Map(document.getElementById('map'), {
+
+    center: {lat: -34.397, lng: 150.644},
+
+    zoom: 6
+
+  });
+
+  infowindow = new google.maps.InfoWindow;
+
+  geocoder = new google.maps.Geocoder;
+
+ ```
+
+ map 변수는 html tag 중 id 값이 map인 화면을 받아서 선언한다.
+
+ google map api를 통해 infowindow와 geocoder 변수를 선언한다.  
+
+ + infowindow : 현재 정보와 관련된 window 화면이다.  
+
+ + geocoder : 위치를 위도와 경도로 나타낸다.
+
+ 
+
+ #### > 1.2 현재 위치 좌표 반환
+
+ ```javascript 
+
+  // Try HTML5 geolocation.
+
+  if (navigator.geolocation) {
+
+    navigator.geolocation.getCurrentPosition(function(position) {
+
+      pos = {
+
+        lat: position.coords.latitude,
+
+        lng: position.coords.longitude
+
+      };
+
+
+      infowindow.setPosition(pos);
+
+      infowindow.setContent('Location found.');
+
+      infowindow.open(map);
+
+      map.setCenter(pos);
+
+      geocodeLatLng(geocoder, map, infowindow);
+
+    }, function() {
+
+      handleLocationError(true, infowindow, map.getCenter());
+
+    });
+
+  } else {
+
+    // Browser doesn't support Geolocation
+
+    handleLocationError(false, infowindow, map.getCenter());
+
+  }
+
+}
+
+ ```
+
+
+
+initMap() : 내 위치를 반환하는 Map을 불러온다.  
+
+navigator.geolocation.getCurrentPosition 메소드로 position 변수를 통해 pos 에 현재 위도와 경도 값을 저장한다.
+
+infowindow.setPosition(pos) 로 현재 위치와 관련된 지도를 화면에 보여주고 map을 open 해서 화면에 띄운다.  
+
+이 곳에서 geocodeLatLng(geocoder, map, infowindow) (1.3 참조) 함수를 불러와서 실제 주소 값까지 반환한다.
+
+
+
+
+
+ #### > 1.3  좌표를 주소로 변경 (reverse Geocoding)
+
+ 
+
+ 
+
+```javascript
+
+var address ;
+
+function geocodeLatLng(geocoder, map, infowindow) {
+
+        geocoder.geocode({'location': pos}, function(results, status) {
+
+          if (status === 'OK') {
+
+            if (results[0]) {
+
+              map.setZoom(11);
+
+              var marker = new google.maps.Marker({
+
+                position: pos,
+
+                map: map
+
+              });
+
+              infowindow.setContent(results[0].formatted_address);
+
+              address=results[0].formatted_address;
+
+              infowindow.open(map, marker);
+			var lat = document.getElementById("location");
+              lat.innerHTML = address;
+
+            } else {
+
+              window.alert('No results found');
+
+            }
+
+          } else {
+
+            window.alert('Geocoder failed due to: ' + status);
+
+          }
+
+        });
+
+      }
+
+```
+
+
+
+현재 위치로 받아온 위도 경도 값을 주소 값으로 변경하는 geocodeLatLng 함수  
+
+Map을 pos(현재 위치)로 Zoom을하고 marker 표시해 그 곳에 setContent로 주소를 화면에 출력한다.  
+
+pos에 저장되어 있는 위도 경도 값을 result[0]에 넣고 formatted_address를 사용해서 adress 변수에 실제 주소를 저장한다. 
+
+id가 location인 화면을 찾아 lat으로 정의한 다음 그 화면에 현재 주소를 나타내기위해 innerHTML 을 사용해서 address를 표시한다. 
+
+
+
+
+
+## 2. Google Map - Firebase 연동
+
+----------------
+
+
+
+#### > 2.1 firebase 연동 
+
+```html
+
+  <script src="/__/firebase/5.5.8/firebase-app.js"></script>
+    <script src="/__/firebase/5.5.8/firebase-auth.js"></script>
+    <script src="/__/firebase/5.5.8/firebase-database.js"></script>
+    <script src="/__/firebase/5.5.8/firebase-storage.js"></script>
+    <script src="/__/firebase/5.5.8/firebase-messaging.js"></script>
+    <script src="/__/firebase/init.js"></script>
+
+    <script src="https://cdn.firebase.com/js/client/2.3.2/firebase.js"></script>
+
+```
+
+
+
+사용하는 프로젝트의 database가 저장된 firebase 을 연결하기 위해 firebase의 source를 script를 통해서 넣어준다. 
+
+
+
+#### > 2.2 Google Map 연동 
+
+```html
+
+    <script src="scripts/map.js"></script>
+
+    <script async defer
+
+    src="https://maps.googleapis.com/maps/api/js?key=[Google_API_KEY]&callback=initMap">
+
+    </script>
+
+```
+
+firebase-Google Map 연동을 위해 firebase.js를 참조하는 script와 google api key를 넣은 script를 추가한다.
+
+
+
+
+
+
+
