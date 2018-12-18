@@ -1,4 +1,3 @@
-Welcome to the tripmate wiki!
 # tripmate
 
 주요 도시를 여행하는 여행객들과 실시간으로 정보를 공유하는 채팅 앱
