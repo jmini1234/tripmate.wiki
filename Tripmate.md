@@ -66,15 +66,15 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 
 > > 5.1 현재 위치 반환
 > >
-> > 
+> >![image](https://user-images.githubusercontent.com/37237145/50139279-90675180-02e4-11e9-8003-f26c080711a2.png)
 > >
 > > 사용자가 있는 곳에대한 정보를 구글 Map을 통해 알려준다.
 > >
-> >
+
 
 > > 5.2 북마크 정보 반환
 > >
-> > ![1545115193398](C:\Users\심정민\AppData\Roaming\Typora\typora-user-images\1545115193398.png)
+> > ![image](https://user-images.githubusercontent.com/37237145/50139322-b260d400-02e4-11e9-8bdf-a53ffb67c30c.png)
 > >
 > > 북마크 세션에는 사용자가 북마크 버튼을 눌렀던 채팅의 내용과 그 채팅방의 정보가 쓰여있다. 
 
