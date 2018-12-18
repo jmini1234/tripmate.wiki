@@ -123,13 +123,13 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 
   * uiuiui629
 
-  * loginChatDesign : 로그인창, 채팅창 디자인(main.css 수정 및 list.css 추가)
+  * loginChatDesign : 로그인창, 채팅창 디자인(main.css 수정 및 index.css, list.html 추가)
 
   * listDesign : 채팅방 list 디자인(list.html, list.js 수정 및 list.css 추가)
 
   * mypagedesign : 마이페이지 디자인(map.html, map.js 수정 및 map.css 추가)
 
-  * UIdesign : header 수정, 채팅방 list 레이아웃 수정)
+  * UIdesign : header 수정, 채팅방 list 레이아웃 수정
 
 + 김민정 (mjung1798) : 데이터베이스 관리, 백엔드 개발
 
@@ -180,11 +180,40 @@ function displayList(roomlist) {
 
 ```
 
-채팅방 목록 만들기
+ ##### 채팅방 목록 만들기
+
+List_TEMPLATE를 만들어 불러올 채팅방 목록의 형식을 지정하였다. li 태그를 사용하여 채팅방 목록을 list.html 파일에 리스트 형식으로 불러온다. 
 
 htmlelt 변수는 list.html 파일에서 ID가 lists인 태그를 가져와 선언한다. 
 
-roomlist에 있는 채팅방마다 div 태그를 만들어주고, innerHTML으로 div 태그 안의 내용을 변경한다. 
+roomlist에 있는 채팅방마다 div 태그를 만들어주고, innerHTML으로 div 태그 안의 내용을 List_TEMPLATE의 형식을 이용하여 변경한다. 
+
+
+```javascript
+
+var List_TEMPLATE =
+      "<li class='mdl-list__item'>" +
+      '<div class="status"></div>'+
+        '<div class="time"></div>'+
+        '<div class="message"></div>'+
+      '</li>';
+
+function displayBook(datas){
+  var messageListElement = document.getElementById('messages');
+  var htmlelt = document.getElementById("lists");
+  var divtag = document.createElement( 'div' );
+  divtag.innerHTML = List_TEMPLATE;
+  ...
+
+```
+
+
+ ##### 마이페이지 만들기
+
+마이페이지에 북마크한 내용들을 가져올때도 같은 방법을 이용하였다.
+
+List_TEMPLATE에 북마크를 가져올 형식을 위치, 시간, 메시지 내용을 나누어 지정하였다. 
+
 
 + getelementbyId() : ID를 이용하여 해당 HTML 요소(태그)를 받아온다
 
@@ -211,7 +240,7 @@ roomlist에 있는 채팅방마다 div 태그를 만들어주고, innerHTML으�
 ```
 
 
-고정 헤더와 바디의 기본적인 레이아웃 구성에 google material design lite를 사용한다. 
+고정 헤더와 바디의 기본적인 레이아웃 구성에 google material design lite를 사용한다. 또한 mdl을 이용하여 반응형 디자인을 구현하였다. 
 
 ex)
 
@@ -220,7 +249,7 @@ ex)
 + mdl-cell--N-col : 1부터 12까지 column의 size를 지정한다. 
 
 
- #### > 1.3  
+ #### > 1.3  CSS 적용
 
 ```css
 
@@ -251,7 +280,7 @@ ex)
 
 ```
 
-CSS 선택자를 이용하여 세부적인 위치, 크기, 여백 등의 디자인을 적용한다.
+CSS 선택자를 이용하여 여러 요소들에 세부적인 위치, 크기, 여백 등의 디자인을 적용한다.
 
 미디어쿼리를 이용하여 반응형 디자인을 적용한다.
 
