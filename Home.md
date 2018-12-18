@@ -5,20 +5,16 @@ Welcome to the tripmate wiki!
 https://triptmate.firebaseapp.com
 
 #### 0. Tripmate란?
-
 - [tripmate의 목적](https://github.com/jmini1234/tripmate/wiki/0.-Tripmate%EB%9E%80%3F#1-tripmate%EC%9D%98-%EB%AA%A9%EC%A0%81)
-
 - [tripmate 사용 방법](https://github.com/jmini1234/tripmate/wiki/0.-Tripmate%EB%9E%80%3F#2-tripmate-%EC%82%AC%EC%9A%A9-%EB%B0%A9%EB%B2%95)
   - 웹버전
   - 웹앱버전
 
 #### 1. DB 설계 및 프로젝트 구조
-
 - [DB설계](https://github.com/jmini1234/tripmate/wiki/1.-DB-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0#1-db-%EC%84%A4%EA%B3%84)
 - [프로젝트 구조](https://github.com/jmini1234/tripmate/wiki/1.-DB-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0#1-db-%EC%84%A4%EA%B3%84)
 
 #### 2. FrontEnd
-
 - [javaScript와 HTML연동](https://github.com/jmini1234/tripmate/wiki/2.-FrontEnd#1--javascript%EC%99%80-html-%EC%97%B0%EB%8F%99)
   - 채팅방 목록만들기
   - 마이페이지 만들기
@@ -59,4 +55,4 @@ https://triptmate.firebaseapp.com
 #### 6. About US
 
 - [개발자 정보](https://github.com/jmini1234/tripmate/wiki/6.-About-US#1-%EA%B0%9C%EB%B0%9C%EC%9E%90-%EC%A0%95%EB%B3%B4)
-- [협업과정](
+- [협업과정](https://github.com/jmini1234/tripmate/wiki/6.-About-US#2-%ED%98%91%EC%97%85-%EA%B3%BC%EC%A0%95)
