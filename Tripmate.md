@@ -337,7 +337,9 @@ id가 location인 화면을 찾아 lat으로 정의한 다음 그 화면에 현�
 firebase-Google Map 연동을 위해 firebase.js를 참조하는 script와 google api key를 넣은 script를 추가한다.
 
 
+## 3. 협업 과정
 
+<img src="https://user-images.githubusercontent.com/37237145/50142476-a2012700-02ed-11e9-86c3-c6383abf948e.png"></img>
 
 
 
