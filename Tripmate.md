@@ -89,9 +89,9 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 </div>
 
 <div>
-<img width="250" height="450" src="https://user-images.githubusercontent.com/37237145/50137942-277dda80-02e0-11e9-8d7d-45eaf2b15497.png"></img>
-<img width="250" height="450" src="https://user-images.githubusercontent.com/37237145/50138244-4af55500-02e1-11e9-9f4e-b74d65b0ebc6.png"></img>
-<img width="250" height="450" src="https://user-images.githubusercontent.com/37237145/50140381-e689c400-02e7-11e9-8404-57d05d295125.png"></img>
+<img width="300" height="450" src="https://user-images.githubusercontent.com/37237145/50137942-277dda80-02e0-11e9-8d7d-45eaf2b15497.png"></img>
+<img width="300" height="450" src="https://user-images.githubusercontent.com/37237145/50138244-4af55500-02e1-11e9-9f4e-b74d65b0ebc6.png"></img>
+<img width="300" height="450" src="https://user-images.githubusercontent.com/37237145/50140381-e689c400-02e7-11e9-8404-57d05d295125.png"></img>
 
 
 </div>
