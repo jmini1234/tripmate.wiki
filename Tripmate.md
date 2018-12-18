@@ -5,7 +5,9 @@ Welcome to the tripmate wiki!
 
 
 
-## tripmate 사용 방법 (웹 버전과 웹앱 버전 캡쳐)
+## tripmate 사용 방법 
+
+### 웹 버전
 
 > 1. 로그인
 
@@ -55,9 +57,9 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 
 > 5. 마이페이지 
 
-![image](https://user-images.githubusercontent.com/37237145/50138104-b3900200-02e0-11e9-911c-db145a71905a.png)
-
 상단 오른쪽의 계정정보가 있는 곳을 누르면 마이페이지로 이동한다. 
+
+![image](https://user-images.githubusercontent.com/37237145/50138145-df12ec80-02e0-11e9-8515-ee9157b29b59.png)
 
 전반적인 마이페이지 화면은 다음과 같다. 
 
@@ -78,6 +80,21 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 > >
 > > 북마크 세션에는 사용자가 북마크 버튼을 눌렀던 채팅의 내용과 그 채팅방의 정보가 쓰여있다. 
 
+### 웹앱 버전
+
+<div>
+<img width="310" height="450" src="https://user-images.githubusercontent.com/37237145/50137304-251a8100-02de-11e9-8a58-0d6bab21119c.png"></img>
+<img width="310" height="450" src="https://user-images.githubusercontent.com/37237145/50137369-4aa78a80-02de-11e9-9c05-8c8e9017f5f8.png"></img>
+<img width="310" height="450" src="https://user-images.githubusercontent.com/37237145/50137418-6f036700-02de-11e9-8bce-1d5be57bffae.png"></img>
+</div>
+
+<div>
+<img width="310" height="450" src="https://user-images.githubusercontent.com/37237145/50137942-277dda80-02e0-11e9-8d7d-45eaf2b15497.png"></img>
+<img width="310" height="450" src=""></img>
+<img width="310" height="450" src=""></img>
+
+
+</div>
 
 
 
