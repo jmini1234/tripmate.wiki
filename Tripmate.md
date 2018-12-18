@@ -144,7 +144,114 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
   * im
 
 
+ ## 1. frontend
 
+------------
+
+ #### > 1.1  JavaScript와 HTML 연동
+
+```javascript
+
+var List_TEMPLATE_BEFORE =
+      "<li class='mdl-list__item'>" +
+        "<span class='mdl-list__item-primary-content'>"+
+          "<i class='material-icons mdl-list__item-icon'>chat</i>"+
+          "<a class='name'  href='#'";
+var List_TEMPLATE_AFTER =
+      ">go</a>"+
+        '</span>'+
+      '</li>';
+
+function displayList(roomlist) {
+  var htmlelt = document.getElementById("lists");
+
+  for(var room in roomlist){
+    var divtag = document.createElement( 'div' );
+    divtag.innerHTML = List_TEMPLATE_BEFORE + "id = "+roomlist[room]+List_TEMPLATE_AFTER;
+    divtag.querySelector('.name').innerHTML = roomlist[room];
+    htmlelt.appendChild(divtag);
+  }
+  listening(roomlist);
+}
+
+```
+
+채팅방 목록 만들기
+
+htmlelt 변수는 list.html 파일에서 ID가 lists인 태그를 가져와 선언한다. 
+
+roomlist에 있는 채팅방마다 div 태그를 만들어주고, innerHTML으로 div 태그 안의 내용을 변경한다. 
+
++ getelementbyId() : ID를 이용하여 해당 HTML 요소(태그)를 받아온다
+
++ innerHTML=' ' : 선택한 HTML 요소 안의 내용을 ' ' 안의 내용으로 변경한다. 
+
+
+ #### > 1.2  Google Material Design Lite 사용
+
+````html
+
+<header class="mdl-layout__header">
+        <div class="mdl-cell mdl-cell--12-col mdl-cell--12-col-tablet mdl-grid">
+          <div class="mdl-layout__header-row mdl-cell mdl-cell--10-col mdl-cell--10-col-tablet mdl-cell--10-col-desktop">
+            <img class="logo" src="images/logo_png_1.png" alt="Tripmate" height="30px">
+            <img class="logo" src="images/logo_png_0.png" alt="Tripmate" height="30px">
+          </div>
+          <div id="user-container">
+            <div hidden id="user-pic" onclick="location.href='./map.html'"></div>
+            <div hidden id="user-name" onclick="location.href='./map.html'"></div>
+          </div>
+        </div>
+      </header>
+
+```
+
+
+고정 헤더와 바디의 기본적인 레이아웃 구성에 google material design lite를 사용한다. 
+
+ex)
+
++ mdl-grid : 해당 container를 MDL grid component로 정의한다. 
++ mdl-cell : container를 MDL cell로 정의한다. 
++ mdl-cell--N-col : 1부터 12까지 column의 size를 지정한다. 
+
+
+ #### > 1.3  
+
+```css
+
+.mdl-list__item .message {
+  display:inline-block;
+  float:left;
+  font-size: 14px;
+  box-sizing:border-box;
+  padding:4px;
+  margin-right:4px;
+  text-align: left;
+  width:100%;
+}
+
+```
+
+```css
+
+@media screen and (max-width: 610px) {
+
+  #user-container #user-pic {
+    top: 2px;
+    width: 33px;
+    height: 33px;
+    background-size: 33px;
+  }
+}
+
+```
+
+CSS 선택자를 이용하여 세부적인 위치, 크기, 여백 등의 디자인을 적용한다.
+
+미디어쿼리를 이용하여 반응형 디자인을 적용한다.
+
+ 
  ## 1. Google Map API
 
 ------------
@@ -153,7 +260,7 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 
  ```javascript 
 
-var map, infowindow, pos,geocoder;
+var map, infowindow, pos, geocoder;
 
 function initMap() {
 
@@ -170,6 +277,7 @@ function initMap() {
   geocoder = new google.maps.Geocoder;
 
  ```
+
 
  map 변수는 html tag 중 id 값이 map인 화면을 받아서 선언한다.
 
