@@ -1,4 +1,4 @@
-Welcome to the tripmate wiki!
+-----
 ## WIKI 목차
 
 [트립메이트 채팅 웹](https://triptmate.firebaseapp.com)
