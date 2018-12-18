@@ -82,9 +82,9 @@ GO CHAT 버튼을 누르면 채팅방에 입장 할 수 있다.
 ### 웹앱 버전
 
 <div>
-<img width="250" height="450" src="https://user-images.githubusercontent.com/37237145/50137304-251a8100-02de-11e9-8a58-0d6bab21119c.png"></img>
-<img width="250" height="450" src="https://user-images.githubusercontent.com/37237145/50137369-4aa78a80-02de-11e9-9c05-8c8e9017f5f8.png"></img>
-<img width="250" height="450" src="https://user-images.githubusercontent.com/37237145/50137418-6f036700-02de-11e9-8bce-1d5be57bffae.png"></img>
+<img width="300" height="450" src="https://user-images.githubusercontent.com/37237145/50137304-251a8100-02de-11e9-8a58-0d6bab21119c.png"></img>
+<img width="300" height="450" src="https://user-images.githubusercontent.com/37237145/50137369-4aa78a80-02de-11e9-9c05-8c8e9017f5f8.png"></img>
+<img width="300" height="450" src="https://user-images.githubusercontent.com/37237145/50137418-6f036700-02de-11e9-8bce-1d5be57bffae.png"></img>
 </div>
 
 <div>
